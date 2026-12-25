@@ -88,6 +88,8 @@ describe('showFieldError and clearFieldError', () => {
         showFieldError(input, 'This field is required');
 
         expect(errorSpan.textContent).toBe('This field is required');
+        expect(input.getAttribute('aria-invalid')).toBe('true');
+        expect(input.getAttribute('aria-describedby')).toBe(errorSpan.id);
         expect(input.classList.contains('error')).toBe(true);
     });
 
@@ -96,6 +98,7 @@ describe('showFieldError and clearFieldError', () => {
         clearFieldError(input);
 
         expect(errorSpan.textContent).toBe('');
+        expect(input.hasAttribute('aria-invalid')).toBe(false);
         expect(input.classList.contains('error')).toBe(false);
     });
 });

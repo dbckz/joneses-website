@@ -323,7 +323,10 @@ export function showFieldError(input, message) {
     const errorSpan = input.parentElement.querySelector('.error-message');
     if (errorSpan) {
         errorSpan.textContent = message;
+        errorSpan.id ||= `${input.id}-error`;
+        input.setAttribute('aria-describedby', errorSpan.id);
     }
+    input.setAttribute('aria-invalid', 'true');
     input.classList.add('error');
 }
 
@@ -336,6 +339,8 @@ export function clearFieldError(input) {
     if (errorSpan) {
         errorSpan.textContent = '';
     }
+    input.removeAttribute('aria-describedby');
+    input.removeAttribute('aria-invalid');
     input.classList.remove('error');
 }
 
@@ -349,8 +354,7 @@ export function validateForm(form) {
     const formData = new FormData(form);
 
     // Clear all previous errors
-    form.querySelectorAll('.error-message').forEach(el => el.textContent = '');
-    form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+    form.querySelectorAll('.error').forEach(clearFieldError);
 
     // Validate name
     const nameInput = form.querySelector('#name');
@@ -390,6 +394,8 @@ export function validateForm(form) {
     return isValid;
 }
 
+const SEND_FAILED = 'Your message didn\'t send. Please try again, or email thejonesesliveband@gmail.com.';
+
 /**
  * Handle form submission
  * @param {Event} e - Submit event
@@ -402,6 +408,7 @@ export async function handleFormSubmit(e) {
     const formStatus = form.querySelector('#formStatus');
 
     if (!validateForm(form)) {
+        form.querySelector('.error').focus();
         return;
     }
 
@@ -422,18 +429,13 @@ export async function handleFormSubmit(e) {
             formStatus.className = 'form-status success';
             formStatus.textContent = 'Thank you for your message! We\'ll be in touch soon.';
             form.reset();
-
-            setTimeout(() => {
-                formStatus.className = 'form-status';
-                formStatus.textContent = '';
-            }, 5000);
         } else {
             formStatus.className = 'form-status error';
-            formStatus.textContent = 'Something went wrong. Please try again.';
+            formStatus.textContent = SEND_FAILED;
         }
     } catch {
         formStatus.className = 'form-status error';
-        formStatus.textContent = 'Something went wrong. Please try again.';
+        formStatus.textContent = SEND_FAILED;
     }
 
     submitBtn.disabled = false;

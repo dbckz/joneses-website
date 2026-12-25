@@ -1072,33 +1072,9 @@ main {
    Contact Section
    ============================================ */
 .contact {
-    position: relative;
-    padding: 8rem 4rem;
+    padding: 6rem 3rem;
+    background: var(--charcoal);
     color: white;
-    overflow: hidden;
-}
-
-.contact-bg {
-    position: absolute;
-    inset: 0;
-    background: url('/assets/contact-bg.webp') center/cover;
-    filter: grayscale(100%) contrast(1.1);
-}
-
-.contact-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(26, 26, 26, 0.88) 0%,
-        rgba(26, 26, 26, 0.8) 50%,
-        rgba(26, 26, 26, 0.9) 100%
-    );
-}
-
-.contact-content {
-    position: relative;
-    z-index: 10;
 }
 
 .contact .section-title {
@@ -1114,7 +1090,7 @@ main {
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1.5fr;
-    gap: 6rem;
+    gap: clamp(2.5rem, 6vw, 6rem);
 }
 
 .contact-info {
@@ -1133,15 +1109,15 @@ main {
 
 .contact-title {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 2.75rem;
     font-weight: 400;
-    margin-bottom: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
 }
 
 .contact-text {
-    font-weight: 400;
-    opacity: 0.7;
-    line-height: 1.8;
+    font-size: 1.25rem;
+    line-height: 1.6;
     margin-bottom: 2rem;
 }
 
@@ -1151,7 +1127,7 @@ main {
     font-size: 1.25rem;
     color: var(--white);
     text-decoration: none;
-    border-bottom: 2px solid var(--green-deep);
+    border-bottom: 2px solid var(--salmon);
     padding-bottom: 0.25rem;
     margin-bottom: 3rem;
     transition: all var(--transition-fast);
@@ -1171,7 +1147,7 @@ main {
 .contact-social a {
     width: 48px;
     height: 48px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1214,22 +1190,20 @@ main {
 }
 
 .form-group label {
-    font-family: var(--font-heading);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    color: var(--grey);
+    font-size: 1.1rem;
+    margin-bottom: 0.35rem;
+    color: white;
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
     background: var(--charcoal);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 0;
+    padding: 0.85rem 1rem;
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: var(--white);
     transition: border-color var(--transition-fast);
 }
@@ -1237,13 +1211,14 @@ main {
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    outline: none;
-    border-color: var(--green-deep);
+    outline: 2px solid var(--salmon);
+    outline-offset: 0;
+    border-color: var(--salmon);
 }
 
 .form-group input.error,
 .form-group textarea.error {
-    border-color: #dc3545;
+    border-color: #ff9b9b;
 }
 
 .form-group textarea {
@@ -1256,31 +1231,28 @@ main {
 }
 
 .error-message {
-    font-size: 0.8rem;
-    color: #dc3545;
+    font-size: 1rem;
+    color: #ff9b9b;
     margin-top: 0.25rem;
     min-height: 1.2em;
 }
 
 .submit-btn {
     width: 100%;
-    background: var(--green-deep);
-    color: white;
+    background: var(--salmon);
+    color: var(--charcoal);
     border: none;
-    padding: 1.25rem;
+    padding: 1rem;
     font-family: var(--font-heading);
-    font-size: 1rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background var(--transition-fast);
     margin-top: 0.5rem;
 }
 
-.submit-btn:hover,
-.submit-btn:focus {
-    background: var(--salmon);
-    color: var(--charcoal);
+.submit-btn:hover {
+    background: white;
 }
 
 .submit-btn:disabled {
@@ -1289,24 +1261,23 @@ main {
 }
 
 .form-status {
+    display: none;
     margin-top: 1rem;
     padding: 1rem;
+    font-size: 1.1rem;
     text-align: center;
-    display: none;
 }
 
 .form-status.success {
     display: block;
-    background: rgba(10, 93, 44, 0.2);
-    color: #4caf50;
-    border: 1px solid rgba(76, 175, 80, 0.3);
+    background: var(--green-deep);
+    color: white;
 }
 
 .form-status.error {
     display: block;
-    background: rgba(220, 53, 69, 0.2);
-    color: #dc3545;
-    border: 1px solid rgba(220, 53, 69, 0.3);
+    border: 1px solid #ff9b9b;
+    color: #ff9b9b;
 }
 
 /* ============================================
@@ -1476,7 +1447,11 @@ footer {
 
     .contact-grid {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 1.5rem;
+    }
+
+    .contact-email {
+        margin-bottom: 1.5rem;
     }
 
     .form-row {

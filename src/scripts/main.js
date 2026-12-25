@@ -494,11 +494,6 @@ export function initMailingListForm() {
                 status.textContent = 'Thanks for subscribing! We\'ll be in touch.';
                 status.className = 'mailing-list-status success';
                 emailInput.value = '';
-
-                setTimeout(() => {
-                    status.textContent = '';
-                    status.className = 'mailing-list-status';
-                }, 5000);
             } else {
                 status.textContent = 'Something went wrong. Please try again.';
                 status.className = 'mailing-list-status error';

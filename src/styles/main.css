@@ -1021,26 +1021,27 @@ main {
     font-size: 1rem;
     border: 2px solid white;
     border-right: none;
+    border-radius: 0;
     background: transparent;
     color: white;
-    outline: none;
     transition: background 0.2s ease;
 }
 
 .mailing-list-input-group input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .mailing-list-input-group input:focus {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--green-dark);
+    outline: 3px solid var(--salmon-light);
+    outline-offset: 0;
 }
 
 .mailing-list-btn {
     padding: 1rem 2rem;
     font-family: var(--font-heading);
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 1.1rem;
+    font-weight: 600;
     background: white;
     color: var(--green-deep);
     border: 2px solid white;
@@ -1055,17 +1056,10 @@ main {
 }
 
 .mailing-list-status {
+    min-height: 1.6em;
     margin-top: 1rem;
-    font-size: 0.9rem;
+    font-size: 1.15rem;
     color: white;
-}
-
-.mailing-list-status.success {
-    color: var(--salmon-light);
-}
-
-.mailing-list-status.error {
-    color: #ff6b6b;
 }
 
 /* ============================================

@@ -626,79 +626,110 @@ main {
 
 .gig-item {
     display: grid;
-    grid-template-columns: 120px 1fr auto;
+    grid-template-columns: 150px 1fr auto;
     gap: 2rem;
     align-items: center;
-    padding: 2rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background var(--transition-fast);
-}
-
-.gig-item:hover {
-    background: rgba(255, 255, 255, 0.02);
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .gig-date {
-    text-align: center;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.75rem;
+    font-size: 1.1rem;
+    line-height: 1.25;
 }
 
 .gig-date .day {
+    grid-row: span 2;
+    min-width: 1.15em;
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 3.25rem;
     font-weight: 600;
-    color: var(--salmon);
     line-height: 1;
+    text-align: right;
+    color: var(--salmon);
+}
+
+.gig-date .weekday {
+    align-self: end;
 }
 
 .gig-date .month {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    opacity: 0.7;
+    align-self: start;
+    white-space: nowrap;
 }
 
 .gig-info h3 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 400;
-    margin-bottom: 0.25rem;
+    line-height: 1.2;
 }
 
 .gig-info p {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
 }
 
 .gig-link {
-    background: transparent;
-    border: 1px solid var(--salmon);
-    color: var(--salmon);
-    padding: 0.75rem 2rem;
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all var(--transition-fast);
-}
-
-.gig-link:hover,
-.gig-link:focus {
+    padding: 0.75rem 1.75rem;
     background: var(--salmon);
     color: var(--charcoal);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--transition-fast);
 }
 
-.gig-link-past {
-    border-color: rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.3);
-    cursor: default;
+.gig-link:hover {
+    background: white;
 }
 
 .gig-link-unavailable {
-    border-color: rgba(255, 255, 255, 0.4);
-    color: rgba(255, 255, 255, 0.4);
-    cursor: default;
-    font-size: 0.75rem;
+    max-width: 6em;
+    color: rgba(255, 255, 255, 0.75);
+    font-style: italic;
+    line-height: 1.3;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .gig-item {
+        grid-template-columns: 4rem 1fr auto;
+        gap: 1rem;
+        padding: 1.25rem 0;
+    }
+
+    .gig-date {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 1rem;
+    }
+
+    .gig-date .weekday {
+        align-self: auto;
+        order: -1;
+    }
+
+    .gig-date .day {
+        font-size: 2.5rem;
+        text-align: left;
+    }
+
+    .gig-info h3 {
+        font-size: 1.35rem;
+    }
+
+    .gig-link {
+        padding: 0.7rem 1rem;
+        font-size: 1rem;
+    }
 }
 
 .gigs-message {
@@ -710,15 +741,13 @@ main {
 
 .past-gigs-toggle {
     display: block;
-    margin: 2rem auto 0;
+    margin: 2.5rem auto 0;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
     padding: 0.75rem 2rem;
     font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 1.05rem;
     cursor: pointer;
     transition: all var(--transition-fast);
 }
@@ -740,9 +769,7 @@ main {
     color: var(--salmon);
     padding: 0.75rem 2rem;
     font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 1.05rem;
     text-decoration: none;
     transition: all var(--transition-fast);
 }
@@ -763,7 +790,16 @@ main {
 }
 
 .past-gigs-list .gig-item {
-    opacity: 0.5;
+    padding: 0.75rem 0;
+}
+
+.past-gigs-list .gig-date .day {
+    font-size: 2rem;
+    color: white;
+}
+
+.past-gigs-list .gig-info h3 {
+    font-size: 1.25rem;
 }
 
 .past-gigs-year-toggle {
@@ -771,22 +807,14 @@ main {
     align-items: center;
     gap: 0.5rem;
     width: 100%;
-    padding: 0.5rem 0;
+    padding: 0.75rem 0;
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.6);
+    color: white;
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     cursor: pointer;
     transition: color 0.3s ease;
-}
-
-.past-gigs-year-toggle:hover {
-    color: white;
-}
-
-.past-gigs-year-toggle.active {
-    color: rgba(255, 255, 255, 0.8);
 }
 
 .past-gigs-year-arrow {
@@ -885,8 +913,8 @@ main {
    Standalone Page Sections
    (upcoming-gigs / book-the-joneses pages)
    ============================================ */
-.gigs-page {
-    padding-top: 10rem;
+.gigs.gigs-page {
+    padding-top: clamp(7.5rem, 12vw, 10rem);
 }
 
 .gigs-intro {
@@ -1439,17 +1467,6 @@ footer {
 
     .gigs {
         padding: var(--section-padding-mobile);
-    }
-
-    .gig-item {
-        grid-template-columns: 80px 1fr;
-        gap: 1rem;
-    }
-
-    .gig-link {
-        grid-column: span 2;
-        text-align: center;
-        margin-top: 1rem;
     }
 
     .press {

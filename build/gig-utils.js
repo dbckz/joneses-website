@@ -32,11 +32,14 @@ function toSortable(dateStr) {
     return `${year}-${month}-${day}`;
 }
 
-function formatGigDate(dateStr) {
+function formatGigDate(dateStr, withYear) {
     const date = parseDate(dateStr);
-    const day = date.getDate();
-    const month = date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-    return { day, month };
+    const part = options => date.toLocaleDateString('en-GB', options);
+    return {
+        weekday: part({ weekday: 'short' }),
+        day: date.getDate(),
+        month: part({ month: 'short', ...(withYear && { year: 'numeric' }) }),
+    };
 }
 
 export function isPastGig(dateStr) {
@@ -46,25 +49,25 @@ export function isPastGig(dateStr) {
 }
 
 export function renderGigItem(gig, isPast) {
-    const { day, month } = formatGigDate(gig['Date']);
+    // Past gigs sit under a heading for their year
+    const { weekday, day, month } = formatGigDate(gig['Date'], !isPast);
     const venue = escapeHtml(gig['Venue'] || '');
     const location = escapeHtml(gig['Location'] || '');
     const ticketUrl = safeUrl(gig['Ticket URL']);
 
-    let linkHtml;
-    if (isPast) {
-        linkHtml = '<span class="gig-link gig-link-past">Past</span>';
-    } else if (ticketUrl) {
-        linkHtml = `<a href="${escapeHtml(ticketUrl)}" class="gig-link" target="_blank" rel="noopener">Tickets</a>`;
-    } else {
-        linkHtml = '<span class="gig-link gig-link-unavailable">Not yet on sale</span>';
+    let linkHtml = '';
+    if (!isPast && ticketUrl) {
+        linkHtml = `<a href="${escapeHtml(ticketUrl)}" class="gig-link" target="_blank" rel="noopener" aria-label="Tickets for ${venue}, ${day} ${month}">Tickets</a>`;
+    } else if (!isPast) {
+        linkHtml = '<span class="gig-link-unavailable">Not yet on sale</span>';
     }
 
     return `<article class="gig-item">
-    <div class="gig-date">
+    <time class="gig-date" datetime="${toSortable(gig['Date'])}">
         <span class="day">${day}</span>
+        <span class="weekday">${weekday}</span>
         <span class="month">${month}</span>
-    </div>
+    </time>
     <div class="gig-info">
         <h3>${venue}</h3>
         <p>${location}</p>
@@ -74,7 +77,6 @@ export function renderGigItem(gig, isPast) {
 }
 
 export function renderPastGigs(past) {
-    const currentYear = new Date().getFullYear();
     const byYear = {};
     past.forEach(g => {
         const year = parseDate(g['Date']).getFullYear();
@@ -83,14 +85,14 @@ export function renderPastGigs(past) {
     });
 
     const years = Object.keys(byYear).sort((a, b) => b - a);
-    return years.map(year => {
-        const isCurrentYear = parseInt(year) === currentYear;
+    return years.map((year, i) => {
+        const isLatest = i === 0;
         return `<div class="past-gigs-year">
-                    <button class="past-gigs-year-toggle${isCurrentYear ? ' active' : ''}" aria-expanded="${isCurrentYear}">
-                        <span class="past-gigs-year-arrow">&#9656;</span>
+                    <button class="past-gigs-year-toggle${isLatest ? ' active' : ''}" aria-expanded="${isLatest}">
+                        <span class="past-gigs-year-arrow" aria-hidden="true">&#9656;</span>
                         <span>${year}</span>
                     </button>
-                    <div class="past-gigs-year-list${isCurrentYear ? ' active' : ''}">
+                    <div class="past-gigs-year-list${isLatest ? ' active' : ''}">
                         ${byYear[year].map(g => renderGigItem(g, true)).join('')}
                     </div>
                 </div>`;

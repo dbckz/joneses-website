@@ -408,6 +408,21 @@ describe('renderGigItem ticket links', () => {
         expect(html).toContain('Tickets');
     });
 
+    it('should show the weekday and year for an upcoming gig', () => {
+        const html = renderGigItem(gig('https://tickets.example.com/gig'), false);
+
+        expect(html).toContain('datetime="2099-01-01"');
+        expect(html).toContain('Thu');
+        expect(html).toContain('Jan 2099');
+    });
+
+    it('should not offer tickets for a past gig', () => {
+        const html = renderGigItem(gig('https://tickets.example.com/gig'), true);
+
+        expect(html).toContain('The Ritz');
+        expect(html).not.toContain('gig-link');
+    });
+
     it('should fall back to "Not yet on sale" for a javascript: URL', () => {
         const html = renderGigItem(gig('javascript:alert(1)'), false);
 

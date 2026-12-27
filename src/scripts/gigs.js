@@ -18,6 +18,7 @@ const NO_GIGS_MESSAGE = '<p class="gigs-message">Check back soon for upcoming gi
 
 function handlePastGigsToggleClick(pastGigsContainer, pastGigsToggle) {
     const isOpen = pastGigsContainer.classList.toggle('active');
+    pastGigsToggle.setAttribute('aria-expanded', isOpen);
     pastGigsToggle.textContent = isOpen ? 'Hide Past Gigs' : 'Past Gigs';
 }
 
@@ -31,11 +32,13 @@ function hydratePastGigs(pastGigsContainer, pastGigsToggle) {
         });
     });
 
+    pastGigsToggle.setAttribute('aria-expanded', pastGigsContainer.classList.contains('active'));
+
     // Replace rather than add listener to avoid duplicates on re-hydration
     pastGigsToggle.onclick = () => handlePastGigsToggleClick(pastGigsContainer, pastGigsToggle);
 }
 
-function observeGigItems() {
+function observeGigItems(container) {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -45,22 +48,35 @@ function observeGigItems() {
         });
     }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' });
 
-    document.querySelectorAll('.gig-item').forEach(el => {
+    container.querySelectorAll('.gig-item').forEach(el => {
         el.classList.add('animate-on-scroll', 'animate-stagger');
         observer.observe(el);
     });
 }
 
-function renderFreshGigs(gigsContainer, pastGigsContainer, pastGigsToggle, { upcomingHtml, pastHtml, hasPast }) {
-    gigsContainer.innerHTML = upcomingHtml;
+/** HTML as the browser writes it back, so it can be compared with a container's */
+function normaliseHtml(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.innerHTML.trim();
+}
 
-    if (hasPast && pastGigsContainer && pastGigsToggle) {
+/**
+ * Show freshly fetched gigs. A list that hasn't changed since the build is left
+ * alone, so nothing flickers and past gigs a visitor has opened stay open.
+ */
+function renderFreshGigs(gigsContainer, pastGigsContainer, pastGigsToggle, built, { upcomingHtml, pastHtml, hasPast }) {
+    if (normaliseHtml(upcomingHtml) !== built.upcoming) {
+        gigsContainer.innerHTML = upcomingHtml;
+        observeGigItems(gigsContainer);
+    }
+
+    if (hasPast && pastGigsContainer && pastGigsToggle && normaliseHtml(pastHtml) !== built.past) {
         pastGigsToggle.style.display = 'block';
         pastGigsContainer.innerHTML = pastHtml;
         hydratePastGigs(pastGigsContainer, pastGigsToggle);
+        observeGigItems(pastGigsContainer);
     }
-
-    observeGigItems();
 }
 
 export async function initGigs() {
@@ -71,13 +87,17 @@ export async function initGigs() {
     if (!gigsContainer) return;
 
     const isPrerendered = gigsContainer.dataset.prerendered === 'true';
+    const built = {
+        upcoming: gigsContainer.innerHTML.trim(),
+        past: pastGigsContainer?.innerHTML.trim(),
+    };
 
     // If pre-rendered, hydrate interactivity immediately while keeping visible content
     if (isPrerendered) {
         if (pastGigsContainer && pastGigsToggle && pastGigsContainer.children.length > 0) {
             hydratePastGigs(pastGigsContainer, pastGigsToggle);
         }
-        observeGigItems();
+        observeGigItems(document);
     }
 
     // Without credentials there is no live source to refresh from — keep the
@@ -97,7 +117,7 @@ export async function initGigs() {
             includePast: true,
         });
         const result = sortAndRenderGigs(allGigs, gigsContainer.closest('.gigs-page') ? 'h2' : 'h3');
-        renderFreshGigs(gigsContainer, pastGigsContainer, pastGigsToggle, result);
+        renderFreshGigs(gigsContainer, pastGigsContainer, pastGigsToggle, built, result);
     } catch {
         // If pre-rendered content is already showing, leave it in place
         if (!isPrerendered) gigsContainer.innerHTML = NO_GIGS_MESSAGE;

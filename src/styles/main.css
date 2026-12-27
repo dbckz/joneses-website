@@ -1135,6 +1135,7 @@ main {
     padding: 6rem 3rem;
     background: var(--charcoal);
     color: white;
+    overflow: hidden;
 }
 
 .contact .section-title {

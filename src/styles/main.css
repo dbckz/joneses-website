@@ -266,6 +266,53 @@ body {
     margin-bottom: 3rem;
 }
 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.hero-btn {
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(26, 26, 26, 0.5);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.hero-btn-main {
+    border-color: var(--salmon);
+    background: var(--salmon);
+    color: var(--charcoal);
+    font-weight: 600;
+}
+
+.hero-btn:hover,
+.hero-btn:focus {
+    border-color: white;
+    background: white;
+    color: var(--charcoal);
+}
+
+@media (max-width: 480px) {
+    .hero-actions {
+        gap: 0.75rem;
+    }
+
+    .hero-btn {
+        padding-inline: 1.1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+    }
+}
+
 .hero-quote {
     position: fixed;
     top: 50%;
@@ -376,6 +423,23 @@ body {
     animation: scrollPulse 2s ease-in-out infinite;
 }
 
+/* Short windows: keep the scroll hint clear of the buttons */
+@media (max-height: 720px) {
+    .hero-tagline {
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-scroll {
+        bottom: 1rem;
+    }
+}
+
+@media (max-height: 600px) {
+    .hero-scroll {
+        display: none;
+    }
+}
+
 @keyframes scrollPulse {
     0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
     50% { opacity: 1; transform: scaleY(1); }
@@ -388,6 +452,7 @@ main {
     position: relative;
     z-index: 1;
     background: var(--cream);
+    overflow-x: clip; /* sections slide in from the sides */
 }
 
 /* ============================================
@@ -626,80 +691,112 @@ main {
 
 .gig-item {
     display: grid;
-    grid-template-columns: 120px 1fr auto;
+    grid-template-columns: 150px 1fr auto;
     gap: 2rem;
     align-items: center;
-    padding: 2rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background var(--transition-fast);
-}
-
-.gig-item:hover {
-    background: rgba(255, 255, 255, 0.02);
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .gig-date {
-    text-align: center;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.75rem;
+    font-size: 1.1rem;
+    line-height: 1.25;
 }
 
 .gig-date .day {
+    grid-row: span 2;
+    min-width: 1.15em;
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 3.25rem;
     font-weight: 600;
-    color: var(--salmon);
     line-height: 1;
+    text-align: right;
+    color: var(--salmon);
+}
+
+.gig-date .weekday {
+    align-self: end;
 }
 
 .gig-date .month {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    opacity: 0.7;
+    align-self: start;
+    white-space: nowrap;
 }
 
 .gig-info h2,
 .gig-info h3 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 400;
-    margin-bottom: 0.25rem;
+    line-height: 1.2;
 }
 
 .gig-info p {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.1rem;
 }
 
 .gig-link {
-    background: transparent;
-    border: 1px solid var(--salmon);
-    color: var(--salmon);
-    padding: 0.75rem 2rem;
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all var(--transition-fast);
-}
-
-.gig-link:hover,
-.gig-link:focus {
+    padding: 0.75rem 1.75rem;
     background: var(--salmon);
     color: var(--charcoal);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--transition-fast);
 }
 
-.gig-link-past {
-    border-color: rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.3);
-    cursor: default;
+.gig-link:hover {
+    background: white;
 }
 
 .gig-link-unavailable {
-    border-color: rgba(255, 255, 255, 0.4);
-    color: rgba(255, 255, 255, 0.4);
-    cursor: default;
-    font-size: 0.75rem;
+    max-width: 6em;
+    color: rgba(255, 255, 255, 0.75);
+    font-style: italic;
+    line-height: 1.3;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .gig-item {
+        grid-template-columns: 4rem 1fr auto;
+        gap: 1rem;
+        padding: 1.25rem 0;
+    }
+
+    .gig-date {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 1rem;
+    }
+
+    .gig-date .weekday {
+        align-self: auto;
+        order: -1;
+    }
+
+    .gig-date .day {
+        font-size: 2.5rem;
+        text-align: left;
+    }
+
+    .gig-info h2,
+    .gig-info h3 {
+        font-size: 1.35rem;
+    }
+
+    .gig-link {
+        padding: 0.7rem 1rem;
+        font-size: 1rem;
+    }
 }
 
 .gigs-message {
@@ -711,15 +808,13 @@ main {
 
 .past-gigs-toggle {
     display: block;
-    margin: 2rem auto 0;
+    margin: 2.5rem auto 0;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
     padding: 0.75rem 2rem;
     font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 1.05rem;
     cursor: pointer;
     transition: all var(--transition-fast);
 }
@@ -741,9 +836,7 @@ main {
     color: var(--salmon);
     padding: 0.75rem 2rem;
     font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 1.05rem;
     text-decoration: none;
     transition: all var(--transition-fast);
 }
@@ -764,7 +857,17 @@ main {
 }
 
 .past-gigs-list .gig-item {
-    opacity: 0.5;
+    padding: 0.75rem 0;
+}
+
+.past-gigs-list .gig-date .day {
+    font-size: 2rem;
+    color: white;
+}
+
+.past-gigs-list .gig-info h2,
+.past-gigs-list .gig-info h3 {
+    font-size: 1.25rem;
 }
 
 .past-gigs-year-toggle {
@@ -772,22 +875,14 @@ main {
     align-items: center;
     gap: 0.5rem;
     width: 100%;
-    padding: 0.5rem 0;
+    padding: 0.75rem 0;
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.6);
+    color: white;
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     cursor: pointer;
     transition: color 0.3s ease;
-}
-
-.past-gigs-year-toggle:hover {
-    color: white;
-}
-
-.past-gigs-year-toggle.active {
-    color: rgba(255, 255, 255, 0.8);
 }
 
 .past-gigs-year-arrow {
@@ -886,8 +981,8 @@ main {
    Standalone Page Sections
    (upcoming-gigs / book-the-joneses pages)
    ============================================ */
-.gigs-page {
-    padding-top: 10rem;
+.gigs.gigs-page {
+    padding-top: clamp(7.5rem, 12vw, 10rem);
 }
 
 .gigs-intro {
@@ -1022,26 +1117,27 @@ main {
     font-size: 1rem;
     border: 2px solid white;
     border-right: none;
+    border-radius: 0;
     background: transparent;
     color: white;
-    outline: none;
     transition: background 0.2s ease;
 }
 
 .mailing-list-input-group input::placeholder {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .mailing-list-input-group input:focus {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--green-dark);
+    outline: 3px solid var(--salmon-light);
+    outline-offset: 0;
 }
 
 .mailing-list-btn {
     padding: 1rem 2rem;
     font-family: var(--font-heading);
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 1.1rem;
+    font-weight: 600;
     background: white;
     color: var(--green-deep);
     border: 2px solid white;
@@ -1056,50 +1152,20 @@ main {
 }
 
 .mailing-list-status {
+    min-height: 1.6em;
     margin-top: 1rem;
-    font-size: 0.9rem;
+    font-size: 1.15rem;
     color: white;
-}
-
-.mailing-list-status.success {
-    color: var(--salmon-light);
-}
-
-.mailing-list-status.error {
-    color: #ff6b6b;
 }
 
 /* ============================================
    Contact Section
    ============================================ */
 .contact {
-    position: relative;
-    padding: 8rem 4rem;
+    padding: 6rem 3rem;
+    background: var(--charcoal);
     color: white;
     overflow: hidden;
-}
-
-.contact-bg {
-    position: absolute;
-    inset: 0;
-    background: url('/assets/contact-bg.webp') center/cover;
-    filter: grayscale(100%) contrast(1.1);
-}
-
-.contact-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(26, 26, 26, 0.88) 0%,
-        rgba(26, 26, 26, 0.8) 50%,
-        rgba(26, 26, 26, 0.9) 100%
-    );
-}
-
-.contact-content {
-    position: relative;
-    z-index: 10;
 }
 
 .contact .section-title {
@@ -1115,7 +1181,7 @@ main {
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1.5fr;
-    gap: 6rem;
+    gap: clamp(2.5rem, 6vw, 6rem);
 }
 
 .contact-info {
@@ -1134,15 +1200,15 @@ main {
 
 .contact-title {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 2.75rem;
     font-weight: 400;
-    margin-bottom: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
 }
 
 .contact-text {
-    font-weight: 400;
-    opacity: 0.7;
-    line-height: 1.8;
+    font-size: 1.25rem;
+    line-height: 1.6;
     margin-bottom: 2rem;
 }
 
@@ -1152,7 +1218,7 @@ main {
     font-size: 1.25rem;
     color: var(--white);
     text-decoration: none;
-    border-bottom: 2px solid var(--green-deep);
+    border-bottom: 2px solid var(--salmon);
     padding-bottom: 0.25rem;
     margin-bottom: 3rem;
     transition: all var(--transition-fast);
@@ -1172,7 +1238,7 @@ main {
 .contact-social a {
     width: 48px;
     height: 48px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1215,22 +1281,20 @@ main {
 }
 
 .form-group label {
-    font-family: var(--font-heading);
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-    color: var(--grey);
+    font-size: 1.1rem;
+    margin-bottom: 0.35rem;
+    color: white;
 }
 
 .form-group input,
 .form-group textarea,
 .form-group select {
     background: var(--charcoal);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 0;
+    padding: 0.85rem 1rem;
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: var(--white);
     transition: border-color var(--transition-fast);
 }
@@ -1238,13 +1302,14 @@ main {
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
-    outline: none;
-    border-color: var(--green-deep);
+    outline: 2px solid var(--salmon);
+    outline-offset: 0;
+    border-color: var(--salmon);
 }
 
 .form-group input.error,
 .form-group textarea.error {
-    border-color: #dc3545;
+    border-color: #ff9b9b;
 }
 
 .form-group + .submit-btn {
@@ -1261,31 +1326,28 @@ main {
 }
 
 .error-message {
-    font-size: 0.8rem;
-    color: #dc3545;
+    font-size: 1rem;
+    color: #ff9b9b;
     margin-top: 0.25rem;
     min-height: 1.2em;
 }
 
 .submit-btn {
     width: 100%;
-    background: var(--green-deep);
-    color: white;
+    background: var(--salmon);
+    color: var(--charcoal);
     border: none;
-    padding: 1.25rem;
+    padding: 1rem;
     font-family: var(--font-heading);
-    font-size: 1rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 600;
     cursor: pointer;
     transition: background var(--transition-fast);
     margin-top: 0.5rem;
 }
 
-.submit-btn:hover,
-.submit-btn:focus {
-    background: var(--salmon);
-    color: var(--charcoal);
+.submit-btn:hover {
+    background: white;
 }
 
 .submit-btn:disabled {
@@ -1294,24 +1356,23 @@ main {
 }
 
 .form-status {
+    display: none;
     margin-top: 1rem;
     padding: 1rem;
+    font-size: 1.1rem;
     text-align: center;
-    display: none;
 }
 
 .form-status.success {
     display: block;
-    background: rgba(10, 93, 44, 0.2);
-    color: #4caf50;
-    border: 1px solid rgba(76, 175, 80, 0.3);
+    background: var(--green-deep);
+    color: white;
 }
 
 .form-status.error {
     display: block;
-    background: rgba(220, 53, 69, 0.2);
-    color: #dc3545;
-    border: 1px solid rgba(220, 53, 69, 0.3);
+    border: 1px solid #ff9b9b;
+    color: #ff9b9b;
 }
 
 /* ============================================
@@ -1371,15 +1432,33 @@ footer {
 /* ============================================
    Responsive Design
    ============================================ */
-/* Too narrow for a centred logo beside the menu */
-@media (max-width: 1340px) {
-    .nav-social {
-        display: none;
+/* Closer links keep the menu clear of the centred logo */
+@media (max-width: 1320px) {
+    .nav-links {
+        gap: 1.25rem;
+    }
+}
+
+/* Too narrow for the links beside a centred logo */
+@media (max-width: 1200px) {
+    .nav-links {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(26, 26, 26, 0.98);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
     }
 
-    .nav-center {
-        position: static;
-        transform: none;
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    .nav-toggle {
+        display: block !important;
     }
 }
 
@@ -1406,26 +1485,6 @@ footer {
     .nav-center {
         position: static;
         transform: none;
-    }
-
-    .nav-links {
-        display: none !important;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: rgba(26, 26, 26, 0.98);
-        flex-direction: column;
-        padding: 2rem;
-        gap: 1.5rem;
-    }
-
-    .nav-links.active {
-        display: flex !important;
-    }
-
-    .nav-toggle {
-        display: block !important;
     }
 
     .story {
@@ -1458,17 +1517,6 @@ footer {
         padding: var(--section-padding-mobile);
     }
 
-    .gig-item {
-        grid-template-columns: 80px 1fr;
-        gap: 1rem;
-    }
-
-    .gig-link {
-        grid-column: span 2;
-        text-align: center;
-        margin-top: 1rem;
-    }
-
     .press {
         padding: 0;
     }
@@ -1493,7 +1541,11 @@ footer {
 
     .contact-grid {
         grid-template-columns: 1fr;
-        gap: 3rem;
+        gap: 1.5rem;
+    }
+
+    .contact-email {
+        margin-bottom: 1.5rem;
     }
 
     .form-row {

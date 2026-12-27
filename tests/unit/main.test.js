@@ -90,6 +90,8 @@ describe('showFieldError and clearFieldError', () => {
         showFieldError(input, 'This field is required');
 
         expect(errorSpan.textContent).toBe('This field is required');
+        expect(input.getAttribute('aria-invalid')).toBe('true');
+        expect(input.getAttribute('aria-describedby')).toBe(errorSpan.id);
         expect(input.classList.contains('error')).toBe(true);
     });
 
@@ -98,6 +100,7 @@ describe('showFieldError and clearFieldError', () => {
         clearFieldError(input);
 
         expect(errorSpan.textContent).toBe('');
+        expect(input.hasAttribute('aria-invalid')).toBe(false);
         expect(input.classList.contains('error')).toBe(false);
     });
 });
@@ -406,6 +409,21 @@ describe('renderGigItem ticket links', () => {
 
         expect(html).toContain('href="https://tickets.example.com/gig"');
         expect(html).toContain('Tickets');
+    });
+
+    it('should show the weekday and year for an upcoming gig', () => {
+        const html = renderGigItem(gig('https://tickets.example.com/gig'), false);
+
+        expect(html).toContain('datetime="2099-01-01"');
+        expect(html).toContain('Thu');
+        expect(html).toContain('Jan 2099');
+    });
+
+    it('should not offer tickets for a past gig', () => {
+        const html = renderGigItem(gig('https://tickets.example.com/gig'), true);
+
+        expect(html).toContain('The Ritz');
+        expect(html).not.toContain('gig-link');
     });
 
     it('should fall back to "Not yet on sale" for a javascript: URL', () => {

@@ -1401,15 +1401,33 @@ footer {
 /* ============================================
    Responsive Design
    ============================================ */
-/* Too narrow for a centred logo beside the menu */
-@media (max-width: 1340px) {
-    .nav-social {
-        display: none;
+/* Closer links keep the menu clear of the centred logo */
+@media (max-width: 1320px) {
+    .nav-links {
+        gap: 1.25rem;
+    }
+}
+
+/* Too narrow for the links beside a centred logo */
+@media (max-width: 1200px) {
+    .nav-links {
+        display: none !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(26, 26, 26, 0.98);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
     }
 
-    .nav-center {
-        position: static;
-        transform: none;
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    .nav-toggle {
+        display: block !important;
     }
 }
 
@@ -1436,26 +1454,6 @@ footer {
     .nav-center {
         position: static;
         transform: none;
-    }
-
-    .nav-links {
-        display: none !important;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: rgba(26, 26, 26, 0.98);
-        flex-direction: column;
-        padding: 2rem;
-        gap: 1.5rem;
-    }
-
-    .nav-links.active {
-        display: flex !important;
-    }
-
-    .nav-toggle {
-        display: block !important;
     }
 
     .story {

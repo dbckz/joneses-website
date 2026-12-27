@@ -1243,6 +1243,10 @@ main {
     border-color: #dc3545;
 }
 
+.form-group + .submit-btn {
+    margin-top: 1.5rem;
+}
+
 .form-group textarea {
     min-height: 120px;
     resize: vertical;

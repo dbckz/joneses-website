@@ -16,7 +16,7 @@ test.describe('Homepage', () => {
 
         test('should display the tagline', async ({ page }) => {
             const tagline = page.locator('.hero-tagline');
-            await expect(tagline).toContainText('The Smiths Tribute Band');
+            await expect(tagline).toContainText('A Tribute to The Smiths');
         });
 
         test('should have scroll indicator', async ({ page }) => {

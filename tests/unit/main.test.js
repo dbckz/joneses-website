@@ -12,9 +12,11 @@ import {
 import {
     safeUrl,
     renderGigItem,
+    sortAndRenderGigs,
     generateGigStructuredData,
 } from '../../build/gig-utils.js';
 import { normalizeBandsintownEvent } from '../../build/bandsintown.js';
+import { dateSitemap } from '../../build/sitemap-dates.js';
 
 // ============================================
 // Email Validation Tests
@@ -542,5 +544,42 @@ describe('generateGigStructuredData location', () => {
         }]);
 
         expect(event.location.address).toBeUndefined();
+    });
+});
+
+describe('gig list heading level', () => {
+    const gigs = [
+        { 'Date': '01/01/2099', 'Venue': 'The Ritz' },
+        { 'Date': '01/01/2020', 'Venue': 'The Garage' },
+    ];
+
+    it('uses h3 by default and h2 when asked, for upcoming and past gigs', () => {
+        const home = sortAndRenderGigs(gigs);
+        const page = sortAndRenderGigs(gigs, 'h2');
+
+        expect(home.upcomingHtml).toContain('<h3>The Ritz</h3>');
+        expect(home.pastHtml).toContain('<h3>The Garage</h3>');
+        expect(page.upcomingHtml).toContain('<h2>The Ritz</h2>');
+        expect(page.pastHtml).toContain('<h2>The Garage</h2>');
+    });
+});
+
+describe('dateSitemap', () => {
+    const entry = (path, date) => `<url>\n<loc>https://example.com${path}</loc>\n<lastmod>${date}</lastmod>\n</url>`;
+    const sitemap = date => `<urlset>${entry('/', date)}${entry('/gigs/', date)}</urlset>`;
+    const today = new Date().toISOString().split('T')[0];
+    const built = path => `new ${path}`;
+
+    it('keeps the live date of a page that has not changed', async () => {
+        const live = { 'https://example.com/sitemap.xml': sitemap('2026-01-02'), 'https://example.com/': 'old /', 'https://example.com/gigs/': 'new /gigs/' };
+
+        expect(await dateSitemap(sitemap('__BUILD_DATE__'), built, async url => live[url]))
+            .toBe(`<urlset>${entry('/', today)}${entry('/gigs/', '2026-01-02')}</urlset>`);
+    });
+
+    it('uses today when the live site cannot be read', async () => {
+        const offline = async () => { throw new Error('offline'); };
+
+        expect(await dateSitemap(sitemap('__BUILD_DATE__'), built, offline)).toBe(sitemap(today));
     });
 });

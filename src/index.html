@@ -4,18 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Joneses - The Smiths Tribute Band | London & South East</title>
-    <meta name="description" content="The Joneses — the UK's best Smiths cover band. A five-piece tribute act based in London and the South East, available for gigs across the UK and Europe.">
-    <meta name="keywords" content="The Smiths tribute band, Smiths tribute band London, Smiths tribute band Essex, Smiths tribute band Kent, Smiths tribute band Surrey, Smiths tribute band Birmingham, Morrissey tribute, UK tribute band, The Joneses band, Smiths cover band, 80s indie tribute">
+    <meta name="description" content="Five-piece Smiths tribute band from London, playing since 2016. See upcoming gigs, or book us for events across the UK and Europe.">
 
     <meta property="og:title" content="The Joneses - The Smiths Tribute Band | London & South East">
-    <meta property="og:description" content="The Joneses — the UK's best Smiths cover band. A five-piece tribute act based in London and the South East, available for gigs across the UK and Europe.">
+    <meta property="og:description" content="Five-piece Smiths tribute band from London, playing since 2016. See upcoming gigs, or book us for events across the UK and Europe.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.thejonesesband.co.uk">
     <meta property="og:image" content="https://www.thejonesesband.co.uk/og-image.jpg">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Joneses - The Smiths Tribute Band | London & South East">
-    <meta name="twitter:description" content="The Joneses — the UK's best Smiths cover band. A five-piece tribute act based in London and the South East, available for gigs across the UK and Europe.">
+    <meta name="twitter:description" content="Five-piece Smiths tribute band from London, playing since 2016. See upcoming gigs, or book us for events across the UK and Europe.">
     <meta name="twitter:image" content="https://www.thejonesesband.co.uk/og-image.jpg">
 
     <script type="application/ld+json">
@@ -96,6 +95,7 @@
             <li><a href="#gigs">Gigs</a></li>
             <li><a href="#mailing-list">Subscribe</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="/book-the-joneses/">Book Us</a></li>
         </ul>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
             <span class="nav-toggle-icon">&#9776;</span>
@@ -214,7 +214,7 @@
                 <p class="section-subtitle">Sign up to our mailing list for news, gigs and exclusive updates</p>
                 <form class="mailing-list-form" id="mailingListForm">
                     <div class="mailing-list-input-group">
-                        <input type="email" id="mailingEmail" name="email" placeholder="Your email address" required>
+                        <input type="email" id="mailingEmail" name="email" aria-label="Email address" autocomplete="email" placeholder="Your email address" required>
                         <button type="submit" class="mailing-list-btn">Subscribe</button>
                     </div>
                     <p class="mailing-list-status" id="mailingStatus"></p>
@@ -284,6 +284,10 @@
                             <label for="message">Message</label>
                             <textarea id="message" name="message" required></textarea>
                             <span class="error-message" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group full">
+                            <label for="heardFrom">How did you hear about us? (optional)</label>
+                            <input type="text" id="heardFrom" name="heard_about_us" maxlength="200">
                         </div>
                         <button type="submit" class="submit-btn">Send Message</button>
                         <div class="form-status" id="formStatus" aria-live="polite"></div>

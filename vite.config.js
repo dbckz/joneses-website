@@ -2,19 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import { resolve } from 'path';
 import { readFileSync, writeFileSync } from 'fs';
 import prerenderGigs from './build/prerender-gigs.js';
-
-function sitemapLastmod() {
-  return {
-    name: 'sitemap-lastmod',
-    closeBundle() {
-      const path = resolve(__dirname, 'dist/sitemap.xml');
-      const content = readFileSync(path, 'utf-8');
-      const today = new Date().toISOString().split('T')[0];
-      writeFileSync(path, content.replaceAll('__BUILD_DATE__', today));
-      console.log(`[sitemap-lastmod] Set lastmod to ${today}`);
-    },
-  };
-}
+import sitemapDates from './build/sitemap-dates.js';
 
 function inlineCss() {
   return {
@@ -72,7 +60,7 @@ export default defineConfig(({ mode }) => {
       'import.meta.env.VITE_BANDSINTOWN_ARTIST_ID': JSON.stringify(artistId),
       'import.meta.env.VITE_BANDSINTOWN_APP_ID': JSON.stringify(appId),
     },
-    plugins: [prerenderGigs({ artistId, appId }), sitemapLastmod(), inlineCss()],
+    plugins: [prerenderGigs({ artistId, appId }), inlineCss(), sitemapDates(resolve(__dirname, 'dist'))],
     server: {
       port: 0, // Dynamic port allocation
       open: false,

@@ -18,6 +18,9 @@ function loadFixtureGigs() {
     return events.map(normalizeBandsintownEvent);
 }
 
+// The gigs page's list sits straight under its h1; the homepage's has an h2.
+const headingLevel = html => (html.includes('gigs-page') ? 'h2' : 'h3');
+
 async function fetchGigData({ artistId, appId }) {
     let allGigs;
     if (artistId && appId) {
@@ -28,7 +31,7 @@ async function fetchGigData({ artistId, appId }) {
     }
 
     return {
-        ...sortAndRenderGigs(allGigs),
+        allGigs,
         events: generateGigStructuredData(allGigs),
     };
 }
@@ -55,7 +58,8 @@ export default function prerenderGigs({ artistId, appId } = {}) {
 
             try {
                 if (!gigDataPromise) gigDataPromise = fetchGigData({ artistId, appId });
-                const { upcomingHtml, pastHtml, hasPast, events } = await gigDataPromise;
+                const { allGigs, events } = await gigDataPromise;
+                const { upcomingHtml, pastHtml, hasPast } = sortAndRenderGigs(allGigs, headingLevel(html));
 
                 html = html.replace(
                     '<p class="gigs-message">Loading gigs...</p>',

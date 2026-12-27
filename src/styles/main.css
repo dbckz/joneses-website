@@ -657,6 +657,7 @@ main {
     opacity: 0.7;
 }
 
+.gig-info h2,
 .gig-info h3 {
     font-family: var(--font-heading);
     font-size: 1.5rem;
@@ -1246,6 +1247,10 @@ main {
     border-color: #dc3545;
 }
 
+.form-group + .submit-btn {
+    margin-top: 1.5rem;
+}
+
 .form-group textarea {
     min-height: 120px;
     resize: vertical;
@@ -1366,6 +1371,18 @@ footer {
 /* ============================================
    Responsive Design
    ============================================ */
+/* Too narrow for a centred logo beside the menu */
+@media (max-width: 1340px) {
+    .nav-social {
+        display: none;
+    }
+
+    .nav-center {
+        position: static;
+        transform: none;
+    }
+}
+
 @media (max-width: 1024px) {
     .band-grid {
         grid-template-columns: repeat(3, 1fr);

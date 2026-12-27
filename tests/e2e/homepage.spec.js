@@ -10,13 +10,13 @@ test.describe('Homepage', () => {
     // ============================================
     test.describe('Hero Section', () => {
         test('should display the band name in hero', async ({ page }) => {
-            const heroLogo = page.locator('h1 .hero-logo');
+            const heroLogo = page.locator('.hero-logo h1');
             await expect(heroLogo).toContainText('THE JONESES');
         });
 
         test('should display the tagline', async ({ page }) => {
             const tagline = page.locator('.hero-tagline');
-            await expect(tagline).toContainText('Smiths Tribute Band');
+            await expect(tagline).toContainText('A Tribute to The Smiths');
         });
 
         test('should have scroll indicator', async ({ page }) => {

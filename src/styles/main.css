@@ -266,6 +266,41 @@ body {
     margin-bottom: 3rem;
 }
 
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.hero-btn {
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(26, 26, 26, 0.5);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all var(--transition-fast);
+}
+
+.hero-btn-main {
+    border-color: var(--salmon);
+    background: var(--salmon);
+    color: var(--charcoal);
+    font-weight: 600;
+}
+
+.hero-btn:hover,
+.hero-btn:focus {
+    border-color: white;
+    background: white;
+    color: var(--charcoal);
+}
+
 .hero-quote {
     position: fixed;
     top: 50%;

@@ -240,24 +240,21 @@ body {
     background: var(--green-deep);
     border: 5px solid #eacce3;
     border-radius: 12px;
-    padding: 1rem 3rem;
+    padding: 1rem 3rem 1rem calc(3rem + 0.15em);
     margin-bottom: 2rem;
     display: inline-block;
     outline: 3px solid var(--green-deep);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-}
-
-.hero-logo h1 {
     font-family: var(--font-heading);
     font-weight: 900;
     font-size: clamp(2rem, 5vw, 3.5rem);
     letter-spacing: 0.15em;
-    padding-left: 0.15em;
-    margin: 0;
     color: #eacce3;
 }
 
 .hero-tagline {
+    display: block;
+    font-weight: 400;
     font-family: var(--font-heading);
     font-size: clamp(1rem, 2vw, 1.4rem);
     letter-spacing: 0.3em;
@@ -1490,7 +1487,7 @@ footer {
 
 @media (max-width: 480px) {
     .hero-logo {
-        padding: 1rem 2rem;
+        padding: 1rem 2rem 1rem calc(2rem + 0.15em);
     }
 
     .band-grid {

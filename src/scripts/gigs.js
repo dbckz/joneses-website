@@ -96,7 +96,7 @@ export async function initGigs() {
             appId: APP_ID,
             includePast: true,
         });
-        const result = sortAndRenderGigs(allGigs);
+        const result = sortAndRenderGigs(allGigs, gigsContainer.closest('.gigs-page') ? 'h2' : 'h3');
         renderFreshGigs(gigsContainer, pastGigsContainer, pastGigsToggle, result);
     } catch {
         // If pre-rendered content is already showing, leave it in place

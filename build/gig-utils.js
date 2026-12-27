@@ -45,7 +45,7 @@ export function isPastGig(dateStr) {
     return parseDate(dateStr) < today;
 }
 
-export function renderGigItem(gig, isPast) {
+export function renderGigItem(gig, isPast, heading = 'h3') {
     const { day, month } = formatGigDate(gig['Date']);
     const venue = escapeHtml(gig['Venue'] || '');
     const location = escapeHtml(gig['Location'] || '');
@@ -66,14 +66,14 @@ export function renderGigItem(gig, isPast) {
         <span class="month">${month}</span>
     </div>
     <div class="gig-info">
-        <h3>${venue}</h3>
+        <${heading}>${venue}</${heading}>
         <p>${location}</p>
     </div>
     ${linkHtml}
 </article>`;
 }
 
-export function renderPastGigs(past) {
+export function renderPastGigs(past, heading) {
     const currentYear = new Date().getFullYear();
     const byYear = {};
     past.forEach(g => {
@@ -91,7 +91,7 @@ export function renderPastGigs(past) {
                         <span>${year}</span>
                     </button>
                     <div class="past-gigs-year-list${isCurrentYear ? ' active' : ''}">
-                        ${byYear[year].map(g => renderGigItem(g, true)).join('')}
+                        ${byYear[year].map(g => renderGigItem(g, true, heading)).join('')}
                     </div>
                 </div>`;
     }).join('');
@@ -156,8 +156,9 @@ export function generateGigStructuredData(allGigs) {
 
 /**
  * Sort and split gigs into upcoming and past, returning rendered HTML for each.
+ * `heading` is the level for each venue: the gigs page has no h2 above its list.
  */
-export function sortAndRenderGigs(allGigs) {
+export function sortAndRenderGigs(allGigs, heading = 'h3') {
     const valid = allGigs.filter(g => g['Date'] && g['Venue']);
 
     const upcoming = valid
@@ -169,10 +170,10 @@ export function sortAndRenderGigs(allGigs) {
         .sort((a, b) => toSortable(b['Date']).localeCompare(toSortable(a['Date'])));
 
     const upcomingHtml = upcoming.length > 0
-        ? upcoming.map(g => renderGigItem(g, false)).join('')
+        ? upcoming.map(g => renderGigItem(g, false, heading)).join('')
         : '<p class="gigs-message">No upcoming gigs — check back soon!</p>';
 
-    const pastHtml = past.length > 0 ? renderPastGigs(past) : '';
+    const pastHtml = past.length > 0 ? renderPastGigs(past, heading) : '';
 
     return { upcomingHtml, pastHtml, hasPast: past.length > 0 };
 }

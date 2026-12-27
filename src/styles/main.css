@@ -301,6 +301,18 @@ body {
     color: var(--charcoal);
 }
 
+@media (max-width: 480px) {
+    .hero-actions {
+        gap: 0.75rem;
+    }
+
+    .hero-btn {
+        padding-inline: 1.1rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+    }
+}
+
 .hero-quote {
     position: fixed;
     top: 50%;
@@ -411,6 +423,23 @@ body {
     animation: scrollPulse 2s ease-in-out infinite;
 }
 
+/* Short windows: keep the scroll hint clear of the buttons */
+@media (max-height: 720px) {
+    .hero-tagline {
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-scroll {
+        bottom: 1rem;
+    }
+}
+
+@media (max-height: 600px) {
+    .hero-scroll {
+        display: none;
+    }
+}
+
 @keyframes scrollPulse {
     0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
     50% { opacity: 1; transform: scaleY(1); }
@@ -423,6 +452,7 @@ main {
     position: relative;
     z-index: 1;
     background: var(--cream);
+    overflow-x: clip; /* sections slide in from the sides */
 }
 
 /* ============================================

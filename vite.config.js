@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import { resolve } from 'path';
 import { readFileSync, writeFileSync } from 'fs';
 import prerenderGigs from './build/prerender-gigs.js';
+import gigPages from './build/gig-pages.js';
 import sitemapDates from './build/sitemap-dates.js';
 
 function inlineCss() {
@@ -12,6 +13,7 @@ function inlineCss() {
         'dist/index.html',
         'dist/upcoming-gigs/index.html',
         'dist/book-the-joneses/index.html',
+        'dist/gig/index.html',
       ];
       const linkRe = /<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["'](\/assets\/main-[^"']+\.css)["'][^>]*>/i;
       for (const file of htmlFiles) {
@@ -53,6 +55,7 @@ export default defineConfig(({ mode }) => {
           main: resolve(__dirname, 'src/index.html'),
           'upcoming-gigs': resolve(__dirname, 'src/upcoming-gigs/index.html'),
           'book-the-joneses': resolve(__dirname, 'src/book-the-joneses/index.html'),
+          gig: resolve(__dirname, 'src/gig/index.html'), // template for each gig's page
         },
       },
     },
@@ -60,7 +63,7 @@ export default defineConfig(({ mode }) => {
       'import.meta.env.VITE_BANDSINTOWN_ARTIST_ID': JSON.stringify(artistId),
       'import.meta.env.VITE_BANDSINTOWN_APP_ID': JSON.stringify(appId),
     },
-    plugins: [prerenderGigs({ artistId, appId }), inlineCss(), sitemapDates(resolve(__dirname, 'dist'))],
+    plugins: [prerenderGigs({ artistId, appId }), inlineCss(), gigPages({ artistId, appId, dist: resolve(__dirname, 'dist') }), sitemapDates(resolve(__dirname, 'dist'))],
     server: {
       port: 0, // Dynamic port allocation
       open: false,

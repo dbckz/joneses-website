@@ -1,0 +1,13 @@
+{
+  "about": "What Bandsintown doesn't have, read from each venue's or ticket seller's page. A gig's details are ignored if its start on Bandsintown is no longer the one here, so a moved gig never shows old times.",
+  "venues": {
+    "The Pelton Arms": { "Street": "23-25 Pelton Road, Greenwich" }
+  },
+  "gigs": {
+    "109109245": { "starts": "2027-02-13T19:00:00", "Street": "Old Harbour Station, Elizabeth Street", "Postcode": "CT17 9FE", "Price": 15, "Fee": true, "source": "https://good-show.co.uk/events/a-night-of-the-smiths-the-joneses-at-the-booking-hall-f4q244" },
+    "109109250": { "starts": "2027-02-27T20:00:00", "Doors": "19:00", "Price": 19, "Entry": "£19 standing, £21 seated", "source": "https://www.tickettailor.com/events/berkhamstedentertainment/2253254" },
+    "108789320": { "starts": "2027-03-19T20:00:00", "Doors": "19:00", "Price": 16, "Fee": true, "source": "https://www.lewesconclub.com/events/the-joneses-performing-the-smiths/" },
+    "109329588": { "starts": "2027-06-05T19:30:00", "Doors": "18:30", "Price": 25, "source": "https://www.theastor.co.uk/events/the-joneses-the-ultimate-smiths-tribute" },
+    "109329589": { "starts": "2027-06-11T19:30:00", "Doors": "18:45", "Price": 22.5, "Fee": true, "source": "https://www.seetickets.com/event/the-joneses-present-the-smiths/the-maltings/3760294" }
+  }
+}

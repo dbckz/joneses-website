@@ -7,40 +7,14 @@
  * instead so local previews still show a representative layout.
  */
 
-import { readFileSync } from 'fs';
-import { fetchBandsintownEvents, normalizeBandsintownEvent } from './bandsintown.js';
-import { sortAndRenderGigs, generateGigStructuredData } from './gig-utils.js';
-
-const FIXTURE_URL = new URL('fixtures/bandsintown-events.json', import.meta.url);
-
-function loadFixtureGigs() {
-    const events = JSON.parse(readFileSync(FIXTURE_URL, 'utf-8'));
-    return events.map(normalizeBandsintownEvent);
-}
+import { loadGigs } from './gig-data.js';
+import { jsonLd, sortAndRenderGigs, generateGigStructuredData } from './gig-utils.js';
+import { pathsById } from './gig-pages.js';
 
 // The gigs page's list sits straight under its h1; the homepage's has an h2.
 const headingLevel = html => (html.includes('gigs-page') ? 'h2' : 'h3');
 
-async function fetchGigData({ artistId, appId }) {
-    let allGigs;
-    if (artistId && appId) {
-        allGigs = await fetchBandsintownEvents({ artistId, appId, includePast: true });
-    } else {
-        console.warn('[bandsintown] no credentials — using fixture data');
-        allGigs = loadFixtureGigs();
-    }
-
-    return {
-        allGigs,
-        events: generateGigStructuredData(allGigs),
-    };
-}
-
 export default function prerenderGigs({ artistId, appId } = {}) {
-    // Cache the fetch across HTML entry points (index.html, upcoming-gigs/index.html)
-    // so the API is only hit once per build, not once per page.
-    let gigDataPromise;
-
     return {
         name: 'prerender-gigs',
         async transformIndexHtml(html, ctx) {
@@ -57,8 +31,8 @@ export default function prerenderGigs({ artistId, appId } = {}) {
             }
 
             try {
-                if (!gigDataPromise) gigDataPromise = fetchGigData({ artistId, appId });
-                const { allGigs, events } = await gigDataPromise;
+                const { gigs: allGigs, pages } = await loadGigs({ artistId, appId });
+                const events = generateGigStructuredData(allGigs);
                 const { upcomingHtml, pastHtml, hasPast } = sortAndRenderGigs(allGigs, headingLevel(html));
 
                 html = html.replace(
@@ -82,12 +56,12 @@ export default function prerenderGigs({ artistId, appId } = {}) {
                     'id="gigsList" data-prerendered="true"'
                 );
 
+                // Tells the browser which gigs have a page when it refreshes the list
+                html = html.replace('</head>', `<script type="application/json" id="gigPages">${JSON.stringify(pathsById(pages))}</script>\n</head>`);
+
                 // Inject MusicEvent structured data for upcoming gigs
                 if (events.length > 0) {
-                    // Escape `<` as < so event content can't break out of the script tag
-                    const json = JSON.stringify(events, null, 4).replace(/</g, '\\u003c');
-                    const jsonLd = `<script type="application/ld+json">\n    ${json.split('\n').join('\n    ')}\n    </script>`;
-                    html = html.replace('</head>', `${jsonLd}\n</head>`);
+                    html = html.replace('</head>', `${jsonLd(events)}\n</head>`);
                 }
 
                 const status = upcomingHtml.includes('gig-item') ? 'gigs' : 'no-gigs message';

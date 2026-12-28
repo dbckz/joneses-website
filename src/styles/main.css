@@ -735,6 +735,18 @@ main {
     line-height: 1.2;
 }
 
+.gig-info :is(h2, h3) a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gig-info :is(h2, h3) a:hover,
+.gig-info :is(h2, h3) a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
 .gig-info p {
     margin-top: 0.25rem;
     color: rgba(255, 255, 255, 0.75);
@@ -991,6 +1003,52 @@ main {
     text-align: center;
     color: rgba(255, 255, 255, 0.75);
     line-height: 1.8;
+}
+
+/* A gig's own page */
+.gig-page .section-title {
+    text-wrap: balance;
+}
+
+.gig-details {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.gig-details div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.gig-details dt {
+    color: var(--salmon);
+    font-size: 1.1rem;
+}
+
+.gig-details dd {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+    .gig-details div {
+        grid-template-columns: 3.5rem 1fr;
+        gap: 1rem;
+    }
+}
+
+.gig-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 3rem;
 }
 
 .page-hero {

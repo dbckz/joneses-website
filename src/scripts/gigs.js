@@ -5,7 +5,7 @@
  * Bandsintown API so the listing stays current between builds.
  */
 
-import { sortAndRenderGigs } from '../../build/gig-utils.js';
+import { linkGigs, sortAndRenderGigs } from '../../build/gig-utils.js';
 import { fetchBandsintownEvents } from '../../build/bandsintown.js';
 
 // Injected at build time via Vite `define` (VITE_-prefixed). Undefined when no
@@ -116,7 +116,8 @@ export async function initGigs() {
             appId: APP_ID,
             includePast: true,
         });
-        const result = sortAndRenderGigs(allGigs, gigsContainer.closest('.gigs-page') ? 'h2' : 'h3');
+        const pages = JSON.parse(document.getElementById('gigPages')?.textContent || '{}');
+        const result = sortAndRenderGigs(linkGigs(allGigs, pages), gigsContainer.closest('.gigs-page') ? 'h2' : 'h3');
         renderFreshGigs(gigsContainer, pastGigsContainer, pastGigsToggle, built, result);
     } catch {
         // If pre-rendered content is already showing, leave it in place

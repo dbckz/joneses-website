@@ -7,7 +7,9 @@
  *
  * Events are normalized into the same gig object shape produced elsewhere
  * (keys: 'Date' dd/mm/yyyy, 'Venue', 'Location', 'Ticket URL') so that
- * sortAndRenderGigs / generateGigStructuredData work unchanged.
+ * sortAndRenderGigs / generateGigStructuredData work unchanged. The rest is
+ * for each gig's own page: 'Starts' is venue-local, and empty when Bandsintown
+ * has only the date.
  */
 
 // Country values that count as "the UK" — when a venue is in the UK we show
@@ -61,6 +63,12 @@ export function normalizeBandsintownEvent(event) {
         'Venue': (venue.name || '').trim(),
         'Location': location,
         'Ticket URL': ticketUrl,
+        'Id': String(event.id || ''),
+        'Starts': event.datetime_display_rule === 'date' ? '' : event.datetime || '',
+        'Street': (venue.street_address || '').trim(),
+        'Postcode': (venue.postal_code || '').trim(),
+        'Country': isUkCountry(venue.country) ? 'GB' : (venue.country || '').trim(),
+        'Free': event.free === true,
     };
 }
 
